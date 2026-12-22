@@ -96,6 +96,9 @@
   .next li::before{border:2.5px solid var(--flesh)}
   .cols li span{display:block;color:var(--muted);font-size:.93rem}
 
+  .note{margin-top:36px;max-width:44em;padding-left:18px;border-left:4px solid var(--rind);color:var(--muted)}
+  .note b{color:var(--deep)}
+
   .who{background:var(--rind);color:var(--white)}
   .who h2{max-width:20em}
   .who p{margin-top:18px;max-width:38em;color:#DDF0E3}
@@ -204,27 +207,30 @@
 
   <section class="status" id="status">
     <div class="wrap">
-      <h2>What works today, and what comes next</h2>
-      <p class="intro">Sumud AI is an early-stage product, built by a team of three. This is where it stands.</p>
+      <h2>Where we are today</h2>
+      <p class="intro">Sumud AI is not online yet. We are a team of three, finishing a test version for the first students.</p>
       <div class="cols">
         <div class="live">
-          <h3>Working now</h3>
+          <h3>Built</h3>
           <ul>
-            <li>Job-fit scoring<span>Scores a posting against your profile.</span></li>
-            <li>Cover letters in English and German<span>The language is detected from the job posting.</span></li>
+            <li>Job-fit scoring<span>Scores a posting against your profile and shows the gaps.</span></li>
+            <li>Cover letters in English and German<span>Written in the language of the job posting.</span></li>
             <li>Document upload and search<span>PDF, Word, Markdown and text files.</span></li>
             <li>Chat over your own documents<span>Ask questions about your past projects and experience.</span></li>
+            <li>Separate data for each user<span>Your documents and preferences are tied to your own account.</span></li>
           </ul>
         </div>
         <div class="next">
-          <h3>In progress</h3>
+          <h3>Finishing for the test version</h3>
           <ul>
-            <li>Hosted version for multiple users<span>Private accounts are built. We will email the waitlist when it opens.</span></li>
-            <li>Job search across other platforms<span>Find postings that match your profile.</span></li>
-            <li>Application automation<span>Prepare applications for you. You approve each one before it is sent.</span></li>
+            <li>Sign-in page<span>So you can use your own account in the app.</span></li>
+            <li>CV upload and preview<span>Your CV in one place, easy to replace.</span></li>
+            <li>German letter format<span>Cover letter PDFs that follow the German business-letter layout.</span></li>
+            <li>Going online<span>We will email the waitlist when the test version opens.</span></li>
           </ul>
         </div>
       </div>
+      <p class="note"><b>What the test version does not do:</b> it does not connect to job platforms such as LinkedIn, and it does not apply for you. You paste the job posting, and you send the application yourself.</p>
     </div>
   </section>
 
@@ -249,7 +255,7 @@
   <section class="join" id="join">
     <div class="wrap">
       <h2>Get early access</h2>
-      <p>Leave your email and we will write when the hosted version opens. No spam. We only use your address for this.</p>
+      <p>Leave your email and we will write when the test version opens. No spam. We only use your address for this.</p>
       <form id="wl" action="https://formspree.io/f/xaeobrjd" method="POST">
         <label class="sr" for="email">Email address</label>
         <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
@@ -277,7 +283,7 @@
     show('Sending…', true);
     try {
       const r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{Accept:'application/json'}});
-      if (r.ok) { show('You are on the list. We will email you when the hosted version opens.', true); f.reset(); }
+      if (r.ok) { show('You are on the list. We will email you when the test version opens.', true); f.reset(); }
       else { show('Could not save your email. Please try again, or write to support@sumudai.com.', false); }
     } catch (_) { show('No connection. Check your network and try again.', false); }
     finally { btn.disabled = false; }
